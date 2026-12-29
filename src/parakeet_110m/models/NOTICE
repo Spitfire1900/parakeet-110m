@@ -1,0 +1,14 @@
+Parakeet TDT-CTC 110M (parakeet-tdt_ctc-110m-Q4_K_M.gguf)
+
+Created by NVIDIA: https://huggingface.co/nvidia/parakeet-tdt_ctc-110m
+Converted by handy-computer: https://huggingface.co/handy-computer/parakeet-tdt_ctc-110m-gguf
+License: Creative Commons Attribution 4.0 International (CC-BY-4.0),
+https://creativecommons.org/licenses/by/4.0/, see LICENSE next to this file.
+Neither NVIDIA nor handy-computer endorses this package.
+
+Modifications: handy-computer converted
+https://huggingface.co/nvidia/parakeet-tdt_ctc-110m at commit 431a349 to GGUF
+for transcribe.cpp (https://github.com/handy-computer/transcribe.cpp).
+Conversion repackages the weights, renaming and re-laying-out tensors; the
+quantized files (Q8_0, Q6_K, Q5_K_M, Q4_K_M) also store them at reduced
+numeric precision. The weights were not retrained or fine-tuned.

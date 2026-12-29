@@ -1,0 +1,50 @@
+[project]
+name = "parakeet-110m"
+version = "0.1.0"
+description = "NVIDIA's Parakeet TDT-CTC 110M speech model in a wheel: offline English speech to text for Python."
+authors = [{ name = "Kyle Gottfried" }]
+readme = "README.md"
+license = "AGPL-3.0-or-later AND CC-BY-4.0"
+license-files = ["LICENSE", "src/parakeet_110m/models/LICENSE", "src/parakeet_110m/models/NOTICE"]
+requires-python = ">=3.11,<3.16"
+keywords = ["speech-to-text", "asr", "dictation", "parakeet", "offline"]
+dependencies = [
+    "transcribe-cpp (>=0.6,<0.7)",
+    "numpy (>=1.26,<3.0)",
+]
+
+[tool.poetry]
+packages = [{ include = "parakeet_110m", from = "src" }]
+# The model is kept out of Git, so name it here. Wheel only: an sdist would lack it.
+include = [{ path = "src/parakeet_110m/models/*.gguf", format = ["wheel"] }]
+
+[tool.poetry.group.dev]
+optional = true
+
+[tool.poetry.group.dev.dependencies]
+poetry-core = "^2.0"
+pytest = "^9.0"
+pytest-xdist = "^3.6"
+ruff = "^0.17"
+
+[build-system]
+requires = ["poetry-core>=2.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q -n auto --maxprocesses 4 --dist worksteal"
+
+[tool.ruff]
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.format]
+quote-style = "single"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "ASYNC"]
+ignore = ["E501", "ASYNC109", "ASYNC240", "ASYNC110"]
+
+[tool.ruff.lint.isort]
+force-single-line = true
