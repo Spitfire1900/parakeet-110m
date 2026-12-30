@@ -13,23 +13,28 @@ dependencies = [
     "numpy (>=1.26,<3.0)",
 ]
 
-[tool.poetry]
-packages = [{ include = "parakeet_110m", from = "src" }]
-# The model is kept out of Git, so name it here. Wheel only: an sdist would lack it.
-include = [{ path = "src/parakeet_110m/models/*.gguf", format = ["wheel"] }]
+[dependency-groups]
+dev = ["hatchling>=1.27", "pytest>=9,<10", "pytest-xdist>=3.6,<4", "ruff>=0.17,<0.18"]
 
-[tool.poetry.group.dev]
-optional = true
-
-[tool.poetry.group.dev.dependencies]
-poetry-core = "^2.0"
-pytest = "^9.0"
-pytest-xdist = "^3.6"
-ruff = "^0.17"
+# Poetry installs the project itself without calling the build backend, so name the script for it too.
+[tool.poetry.build]
+script = "scripts/fetch_model.py"
 
 [build-system]
-requires = ["poetry-core>=2.0"]
-build-backend = "poetry.core.masonry.api"
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/parakeet_110m"]
+# The model is kept out of Git, so name it here.
+artifacts = ["src/parakeet_110m/models/*.gguf"]
+
+# hatch_build.py downloads the model.
+[tool.hatch.build.targets.wheel.hooks.custom]
+
+# The source distribution goes without the model; building from it downloads it.
+[tool.hatch.build.targets.sdist]
+exclude = ["*.gguf", "*.part"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -53,19 +53,31 @@ What the engine logs goes to the logger `parakeet_110m`, at the level DEBUG.
 
 ## Building
 
-The model is not in Git. The script downloads it once and checks its hash:
+The model is not in Git. Installing or building downloads it once and checks its hash.
+
+For a development environment, run one of these:
 
 ```sh
-python3 scripts/fetch_model.py
-poetry install --with dev
+poetry install
+uv sync
+pip install -e . --group dev  # in a virtual environment, pip 25.1 or newer
+```
+
+Then:
+
+```sh
 poetry run pytest
 poetry run ruff check .
-poetry build -f wheel
+poetry build
 python3 scripts/check_wheel.py dist/*.whl
 ```
 
-Always build with `-f wheel`. A source distribution would lack the model. The check fails if the wheel
-lacks the model, `LICENSE` or `NOTICE`, or is over 100 MiB, which is PyPI's limit for a file.
+`uv run` and `uv build` work in place of the Poetry commands. The check fails if the wheel lacks the model,
+`LICENSE` or `NOTICE`, or is over 100 MiB, which is PyPI's limit for a file. The source distribution does not
+hold the model; building from it downloads it.
+
+If you delete the downloaded model, `poetry install` fetches it again, but `uv sync` does not notice.
+Run `python3 scripts/fetch_model.py`.
 
 ## Licenses
 

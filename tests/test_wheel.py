@@ -3,7 +3,7 @@ import zipfile
 from pathlib import Path
 
 import pytest
-from poetry.core.masonry import api
+from hatchling import build
 
 ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
@@ -16,7 +16,7 @@ def wheel(tmp_path_factory):
     folder = tmp_path_factory.mktemp('wheel')
     with pytest.MonkeyPatch.context() as patch:
         patch.chdir(ROOT)
-        return folder / api.build_wheel(str(folder))
+        return folder / build.build_wheel(str(folder))
 
 
 def test_wheel_is_complete_and_small_enough(wheel):
