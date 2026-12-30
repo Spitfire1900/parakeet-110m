@@ -3,6 +3,10 @@
 NVIDIA's Parakeet TDT-CTC 110M speech model in a Python wheel, and what is needed to call it. It turns
 English speech into text on the CPU. The model is inside the wheel, so nothing is downloaded when it runs.
 
+```sh
+pip install parakeet-110m
+```
+
 ```python
 import parakeet_110m
 
