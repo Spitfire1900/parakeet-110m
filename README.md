@@ -76,7 +76,7 @@ lacks the model, `LICENSE` or `NOTICE`, or is over 100 MiB, which is PyPI's limi
   [handy-computer](https://huggingface.co/handy-computer/parakeet-tdt_ctc-110m-gguf) converted it to GGUF,
   dropping the auxiliary CTC head, and quantized it (Q4_K_M). The weights were not retrained or fine-tuned.
   Neither NVIDIA nor handy-computer endorses this package. The wheel has the license text and the notice in
-  `parakeet_110m/models/`; in the repository the text is also in `LICENSE.CC-BY-4.0`.
+  `parakeet_110m/models/` (in the repository, `src/parakeet_110m/models/`).
 - **The code** here is licensed under LGPL-3.0-or-later: see `LICENSE`, which adds to the GPL in
   `LICENSE.GPL`.
 - **The engine** is [transcribe.cpp](https://github.com/handy-computer/transcribe.cpp), licensed under MIT. It is installed as a

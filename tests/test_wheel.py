@@ -23,11 +23,6 @@ def test_wheel_is_complete_and_small_enough(wheel):
     assert check_wheel.problems(wheel) == []
 
 
-def test_license_of_the_model_at_the_top_is_the_one_in_the_package():
-    packaged = ROOT / 'src' / 'parakeet_110m' / 'models' / 'LICENSE'
-    assert (ROOT / 'LICENSE.CC-BY-4.0').read_bytes() == packaged.read_bytes()
-
-
 def test_wheel_that_is_too_big(wheel, monkeypatch):
     monkeypatch.setattr(check_wheel, 'LARGEST', wheel.stat().st_size - 1)
     assert 'PyPI allows' in check_wheel.problems(wheel)[0]
