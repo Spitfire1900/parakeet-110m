@@ -1,7 +1,7 @@
 [project]
 name = "parakeet-110m"
 version = "0.1.0"
-description = "NVIDIA's Parakeet TDT-CTC 110M speech model in a wheel: offline English speech to text for Python."
+description = "Unofficial wheel of NVIDIA's Parakeet TDT-CTC 110M speech model: offline English speech to text for Python."
 authors = [{ name = "Kyle Gottfried" }]
 readme = "README.md"
 license = "LGPL-3.0-or-later AND CC-BY-4.0"
