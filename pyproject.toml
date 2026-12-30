@@ -4,8 +4,8 @@ version = "0.1.0"
 description = "NVIDIA's Parakeet TDT-CTC 110M speech model in a wheel: offline English speech to text for Python."
 authors = [{ name = "Kyle Gottfried" }]
 readme = "README.md"
-license = "AGPL-3.0-or-later AND CC-BY-4.0"
-license-files = ["LICENSE", "src/parakeet_110m/models/LICENSE", "src/parakeet_110m/models/NOTICE"]
+license = "LGPL-3.0-or-later AND CC-BY-4.0"
+license-files = ["LICENSE", "LICENSE.GPL", "src/parakeet_110m/models/LICENSE", "src/parakeet_110m/models/NOTICE"]
 requires-python = ">=3.11,<3.16"
 keywords = ["speech-to-text", "asr", "dictation", "parakeet", "offline"]
 dependencies = [

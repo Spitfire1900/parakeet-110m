@@ -70,7 +70,8 @@ lacks the model, `LICENSE` or `NOTICE`, or is over 100 MiB, which is PyPI's limi
   licensed under [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/).
   [handy-computer](https://huggingface.co/handy-computer/parakeet-tdt_ctc-110m-gguf) converted it to GGUF
   and quantized it (Q4_K_M). Its license and notice are in `parakeet_110m/models/`. Neither endorses this package.
-- **The code** here is licensed under AGPL-3.0-or-later.
+- **The code** here is licensed under LGPL-3.0-or-later: see [LICENSE](LICENSE), which adds to the GPL in
+  [LICENSE.GPL](LICENSE.GPL).
 - **The engine** is [transcribe.cpp](https://github.com/handy-computer/transcribe.cpp), licensed under MIT.
 - **The recordings** in `tests/` are in the public domain: President Kennedy's inaugural address, and the
   start of a [LibriVox](https://librivox.org) recording.
