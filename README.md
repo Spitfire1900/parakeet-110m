@@ -3,6 +3,9 @@
 NVIDIA's Parakeet TDT-CTC 110M speech model in a Python wheel, and what is needed to call it. It turns
 English speech into text on the CPU. The model is inside the wheel, so nothing is downloaded when it runs.
 
+The model is NVIDIA's, under [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/), and was converted and
+quantized; the code here is LGPL-3.0-or-later. See [Licenses](#licenses).
+
 ```sh
 pip install parakeet-110m
 ```
@@ -67,11 +70,16 @@ lacks the model, `LICENSE` or `NOTICE`, or is over 100 MiB, which is PyPI's limi
 ## Licenses
 
 - **The model** is [Parakeet TDT-CTC 110M](https://huggingface.co/nvidia/parakeet-tdt_ctc-110m) by NVIDIA,
-  licensed under [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/).
-  [handy-computer](https://huggingface.co/handy-computer/parakeet-tdt_ctc-110m-gguf) converted it to GGUF
-  and quantized it (Q4_K_M). Its license and notice are in `parakeet_110m/models/`. Neither endorses this package.
-- **The code** here is licensed under LGPL-3.0-or-later: see [LICENSE](LICENSE), which adds to the GPL in
-  [LICENSE.GPL](LICENSE.GPL).
-- **The engine** is [transcribe.cpp](https://github.com/handy-computer/transcribe.cpp), licensed under MIT.
+  jointly developed by the NVIDIA NeMo and Suno.ai teams, and licensed under
+  [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/), which disclaims warranties and limits liability
+  (Section 5). It is modified:
+  [handy-computer](https://huggingface.co/handy-computer/parakeet-tdt_ctc-110m-gguf) converted it to GGUF,
+  dropping the auxiliary CTC head, and quantized it (Q4_K_M). The weights were not retrained or fine-tuned.
+  Neither NVIDIA nor handy-computer endorses this package. The wheel has the license text and the notice in
+  `parakeet_110m/models/`; in the repository the text is also in `LICENSE.CC-BY-4.0`.
+- **The code** here is licensed under LGPL-3.0-or-later: see `LICENSE`, which adds to the GPL in
+  `LICENSE.GPL`.
+- **The engine** is [transcribe.cpp](https://github.com/handy-computer/transcribe.cpp), licensed under MIT. It is installed as a
+  dependency and is not in this wheel.
 - **The recordings** in `tests/` are in the public domain: President Kennedy's inaugural address, and the
   start of a [LibriVox](https://librivox.org) recording.

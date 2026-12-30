@@ -1,9 +1,11 @@
 Parakeet TDT-CTC 110M (parakeet-tdt_ctc-110m-Q4_K_M.gguf)
 
 Created by NVIDIA: https://huggingface.co/nvidia/parakeet-tdt_ctc-110m
+Jointly developed by the NVIDIA NeMo and Suno.ai teams, as the model card says.
 Converted by handy-computer: https://huggingface.co/handy-computer/parakeet-tdt_ctc-110m-gguf
 License: Creative Commons Attribution 4.0 International (CC-BY-4.0),
 https://creativecommons.org/licenses/by/4.0/, see LICENSE next to this file.
+The license disclaims warranties and limits liability: see its Section 5.
 Neither NVIDIA nor handy-computer endorses this package.
 
 Modifications: handy-computer converted
@@ -12,3 +14,5 @@ for transcribe.cpp (https://github.com/handy-computer/transcribe.cpp).
 Conversion repackages the weights, renaming and re-laying-out tensors; the
 quantized files (Q8_0, Q6_K, Q5_K_M, Q4_K_M) also store them at reduced
 numeric precision. The weights were not retrained or fine-tuned.
+handy-computer's model card also says that the auxiliary CTC head of the
+original hybrid checkpoint is dropped at conversion time.
