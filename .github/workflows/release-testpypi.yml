@@ -10,13 +10,15 @@ name: Upload Python Package to TestPyPI
 
 on:
   release:
-    types: [prereleased]
+    # `prereleased` doesn't fire for a pre-release published from a draft; `published` always does.
+    types: [published]
 
 permissions:
   contents: read
 
 jobs:
   build:
+    if: github.event.release.prerelease
     name: Build distribution 📦
     runs-on: ubuntu-24.04
 
@@ -34,6 +36,10 @@ jobs:
           pip install
           build
           --user
+      - name: Check that the tag is the version
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: python3 scripts/check_tag.py
       - name: Build a binary wheel and a source tarball
         run: python3 -m build
       - name: Check the wheel
@@ -43,6 +49,7 @@ jobs:
         with:
           name: python-package-distributions
           path: dist/
+  # If this fails, use "Re-run failed jobs", which uploads the same files. "Re-run all jobs" builds them again.
   publish-to-testpypi:
     name: Publish Python 🐍 distribution 📦 to TestPyPI
     needs:
@@ -51,7 +58,7 @@ jobs:
 
     environment:
       name: testpypi
-      url: https://pypi.org/p/parakeet-110m
+      url: https://test.pypi.org/p/parakeet-110m
 
     permissions:
       id-token: write # IMPORTANT: mandatory for trusted publishing

@@ -34,6 +34,10 @@ jobs:
           pip install
           build
           --user
+      - name: Check that the tag is the version
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: python3 scripts/check_tag.py --final
       - name: Build a binary wheel and a source tarball
         run: python3 -m build
       - name: Check the wheel
@@ -43,6 +47,7 @@ jobs:
         with:
           name: python-package-distributions
           path: dist/
+  # If this fails, use "Re-run failed jobs", which uploads the same files. "Re-run all jobs" builds them again.
   publish-to-pypi:
     name: Publish Python 🐍 distribution 📦 to PyPI
     needs:
