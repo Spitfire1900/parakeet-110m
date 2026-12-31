@@ -10,13 +10,14 @@ name: Upload Python Package to TestPyPI
 
 on:
   release:
-    types: [prereleased]
+    types: [published]
 
 permissions:
   contents: read
 
 jobs:
   build:
+    if: github.event.release.prerelease
     name: Build distribution 📦
     runs-on: ubuntu-24.04
 
@@ -51,7 +52,7 @@ jobs:
 
     environment:
       name: testpypi
-      url: https://pypi.org/p/parakeet-110m
+      url: https://test.pypi.org/p/parakeet-110m
 
     permissions:
       id-token: write # IMPORTANT: mandatory for trusted publishing
