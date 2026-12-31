@@ -43,7 +43,6 @@ jobs:
         with:
           name: python-package-distributions
           path: dist/
-  # If this fails, use "Re-run failed jobs", which uploads the same files. "Re-run all jobs" builds them again.
   publish-to-pypi:
     name: Publish Python 🐍 distribution 📦 to PyPI
     needs:
