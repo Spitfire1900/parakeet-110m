@@ -13,7 +13,7 @@ import numpy as np
 from numpy.typing import NDArray
 
 __all__ = ['SAMPLE_RATE', 'Parakeet', 'model_path', 'transcribe']
-__version__ = '0.1.0'
+__version__ = '0.1.0.post1'
 
 SAMPLE_RATE = 16_000
 #: The model attends over the whole clip, so time and memory grow fast with its length.
