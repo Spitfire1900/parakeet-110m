@@ -8,10 +8,33 @@ license = "LGPL-3.0-or-later AND CC-BY-4.0"
 license-files = ["LICENSE", "LICENSE.GPL", "src/parakeet_110m/models/LICENSE", "src/parakeet_110m/models/NOTICE"]
 requires-python = ">=3.11,<3.16"
 keywords = ["speech-to-text", "asr", "dictation", "parakeet", "offline"]
+# No license classifiers: PyPI refuses them next to a license expression.
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Natural Language :: English",
+    "Operating System :: MacOS :: MacOS X",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Typing :: Typed",
+]
 dependencies = [
     "transcribe-cpp (>=0.6,<0.7)",
     "numpy (>=1.26,<3.0)",
 ]
+
+[project.urls]
+GitHub = "https://github.com/Spitfire1900/parakeet-110m"
+Issues = "https://github.com/Spitfire1900/parakeet-110m/issues"
 
 [dependency-groups]
 dev = ["hatchling>=1.27", "pytest>=9,<10", "pytest-xdist>=3.6,<4", "ruff>=0.17,<0.18"]
